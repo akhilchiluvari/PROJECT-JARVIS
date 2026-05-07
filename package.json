@@ -1,0 +1,13 @@
+{
+  "name": "jarvis-os",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev -w apps/frontend",
+    "build:frontend": "npm run build -w apps/frontend",
+    "start:frontend": "npm run start -w apps/frontend"
+  }
+}

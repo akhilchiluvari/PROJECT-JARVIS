@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: jarvis-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  # Placeholder for ChromaDB (Future Phase)
+  # chromadb:
+  #   image: chromadb/chroma:latest
+  #   container_name: jarvis-chromadb
+  #   ports:
+  #     - "8000:8000"
+  #   volumes:
+  #     - chroma_data:/chroma/chroma
+  #   restart: unless-stopped
+
+  # Placeholder for Postgres (Future Phase)
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: jarvis-postgres
+  #   environment:
+  #     POSTGRES_USER: jarvis
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: jarvis_os
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+volumes:
+  redis_data:
+  # chroma_data:
+  # postgres_data:
